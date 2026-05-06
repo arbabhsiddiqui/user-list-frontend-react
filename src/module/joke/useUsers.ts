@@ -1,0 +1,11 @@
+///hooks/useUsers.ts
+import { useQuery } from '@tanstack/react-query';
+import { fetchUsers } from './service';
+
+export const useUsers = () => {
+    return useQuery({
+        queryKey: ['users'],
+        queryFn: fetchUsers,
+        staleTime: 1000 * 60 * 5,
+    });
+};
